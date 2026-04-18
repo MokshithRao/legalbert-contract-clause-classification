@@ -8,7 +8,7 @@ by Ready Tensor.
 
 ---
 
-## 🎯 Project Overview
+##  Project Overview
 
 Contract clause classification is a critical task in legal
 NLP — automatically identifying the type of clause in a
@@ -31,18 +31,18 @@ hundreds of commercial contracts.
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```
 ├── finetuning.ipynb          # Main training notebook
 ├── requirements.txt          # Python dependencies
-├── label_mapping.json        # Label ID → clause type mapping
+├── legalbert-lora            # finetuned model adapters
 └── README.md                 # This file
 ```
 
 ---
 
-## 🗂️ Dataset
+##  Dataset
 
 - **Source:** [CUAD dataset](https://huggingface.co/datasets/theatticusproject/cuad-qa)
   via Hugging Face Datasets
@@ -55,7 +55,7 @@ hundreds of commercial contracts.
 
 ---
 
-## 🏗️ Model Architecture
+##  Model Architecture
 
 | Property | Value |
 |---|---|
@@ -71,7 +71,7 @@ hundreds of commercial contracts.
 
 ---
 
-## ⚙️ Training Configuration
+##  Training Configuration
 
 | Parameter | Value |
 |---|---|
@@ -87,7 +87,7 @@ hundreds of commercial contracts.
 
 ---
 
-## 📈 Training Curve
+##  Training Curve
 
 | Epoch | Train Loss | Val Loss | Accuracy | Weighted F1 | Macro F1 |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ hundreds of commercial contracts.
 
 ---
 
-## 🧠 General Benchmark — Catastrophic Forgetting Check
+##  General Benchmark — Catastrophic Forgetting Check
 
 Evaluated on a 100-sample subset of MMLU Abstract Algebra
 to verify general language ability was retained after
@@ -110,24 +110,24 @@ domain-specific fine-tuning:
 | Base model (untrained) | 19.00% |
 | Fine-tuned model | **24.00%** |
 
-✅ No catastrophic forgetting detected — the fine-tuned
+ No catastrophic forgetting detected — the fine-tuned
 model actually improved by 5% on the general benchmark.
 
 ---
 
-## 🔍 Example Predictions
+##  Example Predictions
 
 | Clause | Predicted Type | Confidence |
 |---|---|---|
-| "Either party may terminate this Agreement upon 30 days written notice." | Termination for Convenience | 79.50% ✅ |
-| "Licensee shall not transfer or sublicense any rights granted herein." | Anti-Assignment | 61.04% ✅ |
-| "This Agreement shall be governed by the laws of California." | Governing Law | 96.87% ✅ |
-| "The Company shall maintain insurance coverage of at least $1,000,000." | Insurance | 97.44% ✅ |
-| "Neither party shall disclose confidential information to third parties." | Anti-Assignment | 41.98% ⚠️ |
+| "Either party may terminate this Agreement upon 30 days written notice." | Termination for Convenience | 79.50%  |
+| "Licensee shall not transfer or sublicense any rights granted herein." | Anti-Assignment | 61.04%  |
+| "This Agreement shall be governed by the laws of California." | Governing Law | 96.87%  |
+| "The Company shall maintain insurance coverage of at least $1,000,000." | Insurance | 97.44%  |
+| "Neither party shall disclose confidential information to third parties." | Anti-Assignment | 41.98%  |
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Installation
 
@@ -211,7 +211,7 @@ print(f"Confidence            : {confidence:.2%}")
 
 ---
 
-## 📦 Dependencies
+##  Dependencies
 
 ```
 transformers
@@ -231,7 +231,7 @@ Full pinned versions are in `requirements.txt`.
 
 ---
 
-## 🔗 Links
+##  Links
 
 | Resource | Link |
 |---|---|
@@ -243,7 +243,7 @@ Full pinned versions are in `requirements.txt`.
 
 ---
 
-## ⚠️ Limitations
+##  Limitations
 
 - Trained on **English-language commercial contracts** only.
   Performance may degrade on employment, real estate, or
@@ -259,7 +259,7 @@ Full pinned versions are in `requirements.txt`.
 
 ---
 
-## 📜 Citation
+##  Citation
 
 ```bibtex
 @article{hendrycks2021cuad,
